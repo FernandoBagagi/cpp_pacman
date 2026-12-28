@@ -12,4 +12,6 @@ public:
     Map();
 
     const std::vector<std::string> &getGrid() const;
+
+    bool isWalkable(int x, int y) const;
 };

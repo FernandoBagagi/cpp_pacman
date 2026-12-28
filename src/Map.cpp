@@ -15,3 +15,15 @@ Map::Map() {
 const std::vector<std::string>& Map::getGrid() const {
     return grid;
 }
+
+bool Map::isWalkable(int x, int y) const {
+    if (y < 0 || y >= static_cast<int>(grid.size())) {
+        return false;
+    }
+
+    if (x < 0 || x >= static_cast<int>(grid[y].size())) {
+        return false;
+    }
+
+    return grid[y][x] != '#';
+}

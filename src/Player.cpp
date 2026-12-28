@@ -11,3 +11,8 @@ int Player::getY() const
 {
     return y;
 }
+
+void Player::move(int dx, int dy) {
+    x += dx;
+    y += dy;
+}

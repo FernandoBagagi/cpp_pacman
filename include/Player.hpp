@@ -11,4 +11,6 @@ public:
 
     int getX() const;
     int getY() const;
+
+    void move(int dx, int dy);
 };
