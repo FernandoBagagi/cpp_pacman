@@ -1,5 +1,6 @@
 #include <ncurses.h>
 #include "Map.hpp"
+#include "Player.hpp"
 
 int main()
 {
@@ -9,6 +10,7 @@ int main()
     curs_set(0);
 
     Map map;
+    Player player(1, 1);
 
     const auto &grid = map.getGrid();
 
@@ -16,6 +18,8 @@ int main()
     {
         mvprintw(y, 0, "%s", grid[y].c_str());
     }
+
+    mvaddch(player.getY(), player.getX(), 'P');
 
     refresh();
     getch();
