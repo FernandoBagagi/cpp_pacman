@@ -1,6 +1,7 @@
 #include <ncurses.h>
 #include <thread>
 #include <chrono>
+#include "Ghost.hpp"
 #include "Map.hpp"
 #include "Player.hpp"
 
@@ -14,15 +15,25 @@ int main()
 
     Map map;
     Player player(1, 1);
+    Ghost ghost(19, 5);
 
     bool running = true;
     int score = 1;
     auto startTime = std::chrono::steady_clock::now();
+    auto lastGhostUpdate = std::chrono::steady_clock::now();
 
     map.consumePellet(player.getX(), player.getY());
 
     while (running)
     {
+        const auto currentTime = std::chrono::steady_clock::now();
+
+        if (currentTime - lastGhostUpdate >= std::chrono::milliseconds(300))
+        {
+            ghost.update(map);
+            lastGhostUpdate = currentTime;
+        }
+
         erase();
 
         const auto &grid = map.getGrid();
@@ -36,11 +47,11 @@ int main()
 
         mvprintw(grid.size() + 1, 0, "Score: %d", score);
 
-        const auto currentTime = std::chrono::steady_clock::now();
-
         const auto elapsed = std::chrono::duration<double>(currentTime - startTime).count();
 
         mvprintw(grid.size() + 2, 0, "Time: %06.3f s", elapsed);
+
+        mvaddch(ghost.getY(), ghost.getX(), 'G');
 
         refresh();
 
@@ -68,7 +79,7 @@ int main()
             break;
         }
 
-        if (running && map.isWalkable(player.getX() + dx, player.getY() + dy))
+        if (running && (dx != 0 || dy != 0) && map.isWalkable(player.getX() + dx, player.getY() + dy))
         {
             player.move(dx, dy);
 
