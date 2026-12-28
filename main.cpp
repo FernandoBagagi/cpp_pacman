@@ -19,6 +19,7 @@ int main()
 
     bool running = true;
     int score = 1;
+    int lives = 3;
     auto startTime = std::chrono::steady_clock::now();
     auto lastGhostUpdate = std::chrono::steady_clock::now();
 
@@ -43,20 +44,21 @@ int main()
             mvprintw(y, 0, "%s", grid[y].c_str());
         }
 
-        mvaddch(player.getY(), player.getX(), 'P');
-
         mvprintw(grid.size() + 1, 0, "Score: %d", score);
 
         const auto elapsed = std::chrono::duration<double>(currentTime - startTime).count();
 
         mvprintw(grid.size() + 2, 0, "Time: %06.3f s", elapsed);
 
+        mvprintw(grid.size() + 3, 0, "Lives: %d", lives);
+
+        mvaddch(player.getY(), player.getX(), 'P');
+
         mvaddch(ghost.getY(), ghost.getX(), 'G');
 
         refresh();
 
         int key = getch();
-        flushinp();
         int dx = 0;
         int dy = 0;
 
@@ -79,7 +81,9 @@ int main()
             break;
         }
 
-        if (running && (dx != 0 || dy != 0) && map.isWalkable(player.getX() + dx, player.getY() + dy))
+        if (running &&
+            (dx != 0 || dy != 0) &&
+            map.isWalkable(player.getX() + dx, player.getY() + dy))
         {
             player.move(dx, dy);
 
@@ -89,7 +93,34 @@ int main()
             }
         }
 
+        if (running &&
+            player.getX() == ghost.getX() &&
+            player.getY() == ghost.getY())
+        {
+            lives--;
+
+            player.reset(1, 1);
+
+            if (lives == 0)
+            {
+                running = false;
+            }
+        }
+
         std::this_thread::sleep_for(std::chrono::microseconds(16667));
+    }
+
+    if (lives == 0)
+    {
+        erase();
+        mvprintw(0, 0, "GAME OVER");
+        mvprintw(1, 0, "Final Score: %d", score);
+        mvprintw(3, 0, "Press any key to exit");
+
+        refresh();
+        flushinp();
+        nodelay(stdscr, FALSE);
+        getch();
     }
 
     endwin();

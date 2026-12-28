@@ -14,4 +14,6 @@ public:
     int getY() const;
 
     void update(const Map &map);
+
+    void reset(int x, int y);
 };

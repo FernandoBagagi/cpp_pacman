@@ -16,3 +16,9 @@ void Player::move(int dx, int dy) {
     x += dx;
     y += dy;
 }
+
+void Player::reset(int x, int y)
+{
+    this->x = x;
+    this->y = y;
+}

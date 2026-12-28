@@ -13,4 +13,6 @@ public:
     int getY() const;
 
     void move(int dx, int dy);
+
+    void reset(int x, int y);
 };

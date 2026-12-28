@@ -28,3 +28,9 @@ void Ghost::update(const Map &map)
         y = ny;
     }
 }
+
+void Ghost::reset(int x, int y)
+{
+    this->x = x;
+    this->y = y;
+}
