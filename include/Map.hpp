@@ -1,0 +1,15 @@
+#pragma once
+
+#include <vector>
+#include <string>
+
+class Map
+{
+private:
+    std::vector<std::string> grid;
+
+public:
+    Map();
+
+    const std::vector<std::string> &getGrid() const;
+};
