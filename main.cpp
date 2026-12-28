@@ -1,4 +1,6 @@
 #include <ncurses.h>
+#include <thread>
+#include <chrono>
 #include "Map.hpp"
 #include "Player.hpp"
 
@@ -8,12 +10,14 @@ int main()
     noecho();
     cbreak();
     curs_set(0);
+    nodelay(stdscr, TRUE);
 
     Map map;
     Player player(1, 1);
 
     bool running = true;
     int score = 1;
+    auto startTime = std::chrono::steady_clock::now();
 
     map.consumePellet(player.getX(), player.getY());
 
@@ -32,9 +36,16 @@ int main()
 
         mvprintw(grid.size() + 1, 0, "Score: %d", score);
 
+        const auto currentTime = std::chrono::steady_clock::now();
+
+        const auto elapsed = std::chrono::duration<double>(currentTime - startTime).count();
+
+        mvprintw(grid.size() + 2, 0, "Time: %06.3f s", elapsed);
+
         refresh();
 
         int key = getch();
+        flushinp();
         int dx = 0;
         int dy = 0;
 
@@ -66,6 +77,8 @@ int main()
                 score++;
             }
         }
+
+        std::this_thread::sleep_for(std::chrono::microseconds(16667));
     }
 
     endwin();
