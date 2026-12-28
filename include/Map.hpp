@@ -14,4 +14,6 @@ public:
     const std::vector<std::string> &getGrid() const;
 
     bool isWalkable(int x, int y) const;
+
+    bool consumePellet(int x, int y);
 };

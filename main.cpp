@@ -13,6 +13,9 @@ int main()
     Player player(1, 1);
 
     bool running = true;
+    int score = 1;
+
+    map.consumePellet(player.getX(), player.getY());
 
     while (running)
     {
@@ -26,6 +29,8 @@ int main()
         }
 
         mvaddch(player.getY(), player.getX(), 'P');
+
+        mvprintw(grid.size() + 1, 0, "Score: %d", score);
 
         refresh();
 
@@ -52,9 +57,14 @@ int main()
             break;
         }
 
-        if (map.isWalkable(player.getX() + dx, player.getY() + dy))
+        if (running && map.isWalkable(player.getX() + dx, player.getY() + dy))
         {
             player.move(dx, dy);
+
+            if (map.consumePellet(player.getX(), player.getY()))
+            {
+                score++;
+            }
         }
     }
 
