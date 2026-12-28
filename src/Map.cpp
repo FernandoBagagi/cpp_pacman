@@ -32,6 +32,18 @@ bool Map::isWalkable(int x, int y) const
     return grid[y][x] != '#';
 }
 
+bool Map::hasPellets() const
+{
+    for (const auto& row : grid)
+    {
+        if (row.find('.') != std::string::npos) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 bool Map::consumePellet(int x, int y)
 {
     if (!isWalkable(x, y))

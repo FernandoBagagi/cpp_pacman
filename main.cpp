@@ -18,6 +18,7 @@ int main()
     Ghost ghost(19, 5);
 
     bool running = true;
+    bool won = false;
     int score = 1;
     int lives = 3;
     auto startTime = std::chrono::steady_clock::now();
@@ -107,13 +108,19 @@ int main()
             }
         }
 
+        if (running && !map.hasPellets())
+        {
+            won = true;
+            running = false;
+        }
+
         std::this_thread::sleep_for(std::chrono::microseconds(16667));
     }
 
-    if (lives == 0)
+    if (lives == 0 || won)
     {
         erase();
-        mvprintw(0, 0, "GAME OVER");
+        mvprintw(0, 0, won ? "YOU WIN!" : "GAME OVER");
         mvprintw(1, 0, "Final Score: %d", score);
         mvprintw(3, 0, "Press any key to exit");
 

@@ -15,5 +15,7 @@ public:
 
     bool isWalkable(int x, int y) const;
 
+    bool hasPellets() const;
+
     bool consumePellet(int x, int y);
 };
