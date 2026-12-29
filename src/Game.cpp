@@ -59,11 +59,11 @@ void Game::update()
     if (const auto currentTime = Clock::now();
         currentTime - lastGhostUpdate >= std::chrono::milliseconds(300))
     {
-        ghost.update(map);
+        fantasma.mover(map);
         lastGhostUpdate = currentTime;
     }
 
-    if (jogador.getX() == ghost.getX() && jogador.getY() == ghost.getY())
+    if (jogador.getPosicao() == fantasma.getPosicao())
     {
         lives--;
 
@@ -101,7 +101,7 @@ void Game::render() const
     mvprintw(gridSize + 3, 0, "Lives: %d", lives);
 
     mvaddch(jogador.getY(), jogador.getX(), 'P');
-    mvaddch(ghost.getY(), ghost.getX(), 'G');
+    mvaddch(fantasma.getY(), fantasma.getX(), 'G');
 
     refresh();
 }

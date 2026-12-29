@@ -20,12 +20,13 @@ pacman/
 │   ├── Map.hpp       # Gerencia o labirinto e as pastilhas
 │   ├── Posicao.hpp   # Representa as coordenadas de uma posição no labirinto
 │   ├── Jogador.hpp   # Gerencia a posição e a movimentação do jogador
-│   └── Ghost.hpp     # Gerencia a posição, a movimentação e o comportamento do fantasma
+│   └── Fantasma.hpp  # Gerencia a posição, a movimentação e o comportamento do fantasma
 ├── src/              # Pasta de implementação dos headers
 │   ├── Game.cpp
 │   ├── Map.cpp
 │   ├── Jogador.cpp
-│   └── Ghost.cpp
+│   ├── Posicao.cpp
+│   └── Fantasma.cpp
 ├── .clang-format     # Regras de formatação
 ├── .clang-tidy       # Regras de lint
 ├── .gitignore        # Modificar somente se o usuário permitir! Leitura/escrita dos diretorios/arquivos que estão no gitignore somente com autorização do usuário.
@@ -40,6 +41,7 @@ pacman/
 
 ### Classes
 - As classes devem ser modulares, encapsuladas e seguir o princípio da responsabilidade única (SRP). Separar declarações (.hpp) de implementações (.cpp).
+- Exceção: operadores de comparação podem ser definidos como `friend` dentro da classe (hidden friend), desde que apenas deleguem a lógica para um método `compare`, declarado no `.hpp` e implementado no `.cpp`. Para `operator==`, usar `compare(...) == 0`; o método deve retornar zero somente quando os objetos forem iguais.
 
 ### Regras do jogo
 - O jogador inicia na posição (1,1), com três vidas.

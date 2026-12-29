@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Ghost.hpp"
+#include "Fantasma.hpp"
 #include "Map.hpp"
 #include "Jogador.hpp"
 #include <chrono>
@@ -10,7 +10,7 @@ class Game
   private:
     Map map;
     Jogador jogador;
-    Ghost ghost;
+    Fantasma fantasma;
 
     bool running = true;
     bool won = false;

@@ -38,14 +38,14 @@ bool Map::hasPellets() const
 
 bool Map::consumePellet(Posicao posicao)
 {
-    if (!isWalkable(posicao.x, posicao.y))
+    if (!isWalkable(posicao.getX(), posicao.getY()))
     {
         return false;
     }
 
-    if (grid[posicao.y][posicao.x] == '.')
+    if (grid[posicao.getY()][posicao.getX()] == '.')
     {
-        grid[posicao.y][posicao.x] = ' ';
+        grid[posicao.getY()][posicao.getX()] = ' ';
         return true;
     }
 
