@@ -132,12 +132,6 @@ void Game::run()
     while (running)
     {
         processInput();
-
-        if (!running)
-        {
-            break;
-        }
-
         update();
         render();
 
