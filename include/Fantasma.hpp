@@ -1,5 +1,5 @@
 #pragma once
-#include "Map.hpp"
+#include "Mapa.hpp"
 #include "Posicao.hpp"
 
 class Fantasma
@@ -15,5 +15,5 @@ class Fantasma
     int getX() const;
     int getY() const;
 
-    void mover(const Map &);
+    void mover(const Mapa &);
 };

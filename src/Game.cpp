@@ -13,7 +13,7 @@ void Game::init()
     startTime = Clock::now();
     lastGhostUpdate = startTime;
 
-    map.consumePellet(jogador.getPosicao());
+    mapa.consumirPastilha(jogador.getPosicao());
 }
 
 void Game::processInput()
@@ -43,11 +43,12 @@ void Game::processInput()
         break;
     }
 
-    if (running && (dx != 0 || dy != 0) && map.isWalkable(jogador.getX() + dx, jogador.getY() + dy))
+    if (const auto novaPosicao = Posicao{jogador.getX() + dx, jogador.getY() + dy};
+        running && (dx != 0 || dy != 0) && mapa.isTransitavel(novaPosicao))
     {
         jogador.mover(dx, dy);
 
-        if (map.consumePellet(jogador.getPosicao()))
+        if (mapa.consumirPastilha(jogador.getPosicao()))
         {
             score++;
         }
@@ -59,7 +60,7 @@ void Game::update()
     if (const auto currentTime = Clock::now();
         currentTime - lastGhostUpdate >= std::chrono::milliseconds(300))
     {
-        fantasma.mover(map);
+        fantasma.mover(mapa);
         lastGhostUpdate = currentTime;
     }
 
@@ -75,7 +76,7 @@ void Game::update()
         }
     }
 
-    if (running && !map.hasPellets())
+    if (running && !mapa.hasPastilhas())
     {
         won = true;
         running = false;
@@ -86,7 +87,7 @@ void Game::render() const
 {
     erase();
 
-    const auto &grid = map.getGrid();
+    const auto &grid = mapa.getGrade();
     const auto gridSize = static_cast<int>(grid.size());
 
     for (int y = 0; y < gridSize; y++)

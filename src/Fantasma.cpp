@@ -21,21 +21,23 @@ int Fantasma::getY() const
     return this->posicao.getY();
 }
 
-void Fantasma::mover(const Map &mapa)
+void Fantasma::mover(const Mapa &mapa)
 {
     static std::mt19937 gerador(std::random_device{}()); // NOSONAR
     std::uniform_int_distribution distribuicao(0, 3);
 
-    constexpr std::array direcoes{std::array{0, -1}, std::array{0, 1}, std::array{-1, 0},
+    constexpr std::array direcoes{std::array{0, -1}, //
+                                  std::array{0, 1},  //
+                                  std::array{-1, 0}, //
                                   std::array{1, 0}};
 
     const int direcao = distribuicao(gerador);
 
-    const int novoX = this->posicao.getX() + direcoes[direcao][0];
-    const int novoY = this->posicao.getY() + direcoes[direcao][1];
+    const auto novaPosicao = Posicao{this->posicao.getX() + direcoes[direcao][0],
+                                     this->posicao.getY() + direcoes[direcao][1]};
 
-    if (mapa.isWalkable(novoX, novoY))
+    if (mapa.isTransitavel(novaPosicao))
     {
-        this->posicao = Posicao{novoX, novoY};
+        this->posicao = novaPosicao;
     }
 }

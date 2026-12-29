@@ -17,13 +17,13 @@ pacman/
 ├── build/            # arquivos gerados
 ├── include/          # Headers
 │   ├── Game.hpp      # Coordena o ciclo de vida, o estado e as regras do jogo
-│   ├── Map.hpp       # Gerencia o labirinto e as pastilhas
+│   ├── Mapa.hpp      # Gerencia o labirinto e as pastilhas
 │   ├── Posicao.hpp   # Representa as coordenadas de uma posição no labirinto
 │   ├── Jogador.hpp   # Gerencia a posição e a movimentação do jogador
 │   └── Fantasma.hpp  # Gerencia a posição, a movimentação e o comportamento do fantasma
 ├── src/              # Pasta de implementação dos headers
 │   ├── Game.cpp
-│   ├── Map.cpp
+│   ├── Mapa.cpp
 │   ├── Jogador.cpp
 │   ├── Posicao.cpp
 │   └── Fantasma.cpp

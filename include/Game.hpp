@@ -1,14 +1,14 @@
 #pragma once
 
 #include "Fantasma.hpp"
-#include "Map.hpp"
 #include "Jogador.hpp"
+#include "Mapa.hpp"
 #include <chrono>
 
 class Game
 {
   private:
-    Map map;
+    Mapa mapa;
     Jogador jogador;
     Fantasma fantasma;
 
