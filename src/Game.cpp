@@ -39,11 +39,11 @@ void Game::processInput()
     case 'q':
         running = false;
         break;
+    default:
+        break;
     }
 
-    if (running &&
-        (dx != 0 || dy != 0) &&
-        map.isWalkable(player.getX() + dx, player.getY() + dy))
+    if (running && (dx != 0 || dy != 0) && map.isWalkable(player.getX() + dx, player.getY() + dy))
     {
         player.move(dx, dy);
 
@@ -56,16 +56,14 @@ void Game::processInput()
 
 void Game::update()
 {
-    const auto currentTime = Clock::now();
-
-    if (currentTime - lastGhostUpdate >=std::chrono::milliseconds(300))
+    if (const auto currentTime = Clock::now();
+        currentTime - lastGhostUpdate >= std::chrono::milliseconds(300))
     {
         ghost.update(map);
         lastGhostUpdate = currentTime;
     }
 
-    if (player.getX() == ghost.getX() &&
-        player.getY() == ghost.getY())
+    if (player.getX() == ghost.getX() && player.getY() == ghost.getY())
     {
         lives--;
 
@@ -84,22 +82,23 @@ void Game::update()
     }
 }
 
-void Game::render()
+void Game::render() const
 {
     erase();
 
     const auto &grid = map.getGrid();
+    const auto gridSize = static_cast<int>(grid.size());
 
-    for (int y = 0; y < static_cast<int>(grid.size()); y++)
+    for (int y = 0; y < gridSize; y++)
     {
         mvprintw(y, 0, "%s", grid[y].c_str());
     }
 
     const auto elapsed = std::chrono::duration<double>(Clock::now() - startTime).count();
 
-    mvprintw(grid.size() + 1, 0, "Score: %d", score);
-    mvprintw(grid.size() + 2, 0, "Time: %06.3f s", elapsed);
-    mvprintw(grid.size() + 3, 0, "Lives: %d", lives);
+    mvprintw(gridSize + 1, 0, "Score: %d", score);
+    mvprintw(gridSize + 2, 0, "Time: %06.3f s", elapsed);
+    mvprintw(gridSize + 3, 0, "Lives: %d", lives);
 
     mvaddch(player.getY(), player.getX(), 'P');
     mvaddch(ghost.getY(), ghost.getX(), 'G');
@@ -107,7 +106,7 @@ void Game::render()
     refresh();
 }
 
-void Game::finish()
+void Game::finish() const
 {
     if (lives == 0 || won)
     {

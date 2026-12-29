@@ -1,15 +1,11 @@
 #include "Map.hpp"
+#include <algorithm>
 
 Map::Map()
 {
-    grid = {
-        "#####################",
-        "#.........#.........#",
-        "#.###.###.#.###.###.#",
-        "#...................#",
-        "#.###.#.#####.#.###.#",
-        "#...................#",
-        "#####################"};
+    grid = {"#####################", "#.........#.........#", "#.###.###.#.###.###.#",
+            "#...................#", "#.###.#.#####.#.###.#", "#...................#",
+            "#####################"};
 }
 
 const std::vector<std::string> &Map::getGrid() const
@@ -34,14 +30,10 @@ bool Map::isWalkable(int x, int y) const
 
 bool Map::hasPellets() const
 {
-    for (const auto& row : grid)
-    {
-        if (row.find('.') != std::string::npos) {
-            return true;
-        }
-    }
-
-    return false;
+    return std::any_of(grid.begin(),                                                      //
+                       grid.end(),                                                        //
+                       [](const auto &row) { return row.find('.') != std::string::npos; } //
+    );
 }
 
 bool Map::consumePellet(int x, int y)

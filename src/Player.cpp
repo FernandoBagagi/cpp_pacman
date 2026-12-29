@@ -1,6 +1,8 @@
 #include "Player.hpp"
 
-Player::Player(int x, int y) : x(x), y(y) {}
+Player::Player(int x, int y) : x(x), y(y)
+{
+}
 
 int Player::getX() const
 {
@@ -12,13 +14,14 @@ int Player::getY() const
     return y;
 }
 
-void Player::move(int dx, int dy) {
+void Player::move(int dx, int dy)
+{
     x += dx;
     y += dy;
 }
 
-void Player::reset(int x, int y)
+void Player::reset(int newX, int newY)
 {
-    this->x = x;
-    this->y = y;
+    this->x = newX;
+    this->y = newY;
 }

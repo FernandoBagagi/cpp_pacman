@@ -3,17 +3,17 @@
 
 class Ghost
 {
-private:
+  private:
     int x;
     int y;
 
-public:
-    Ghost(int x, int y);
+  public:
+    Ghost(int, int);
 
     int getX() const;
     int getY() const;
 
-    void update(const Map &map);
+    void update(const Map &);
 
-    void reset(int x, int y);
+    void reset(int, int);
 };

@@ -1,13 +1,13 @@
 #pragma once
 
+#include "Ghost.hpp"
 #include "Map.hpp"
 #include "Player.hpp"
-#include "Ghost.hpp"
 #include <chrono>
 
 class Game
 {
-private:
+  private:
     Map map;
     Player player{1, 1};
     Ghost ghost{19, 5};
@@ -26,9 +26,9 @@ private:
     void init();
     void processInput();
     void update();
-    void render();
-    void finish();
+    void render() const;
+    void finish() const;
 
-public:
+  public:
     void run();
 };

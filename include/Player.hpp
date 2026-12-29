@@ -2,17 +2,17 @@
 
 class Player
 {
-private:
+  private:
     int x;
     int y;
 
-public:
-    Player(int x, int y);
+  public:
+    Player(int, int);
 
     int getX() const;
     int getY() const;
 
-    void move(int dx, int dy);
+    void move(int, int);
 
-    void reset(int x, int y);
+    void reset(int, int);
 };

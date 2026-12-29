@@ -1,21 +1,28 @@
 #include "Ghost.hpp"
+#include <array>
 #include <random>
 
-Ghost::Ghost(int x, int y) : x(x), y(y) {}
+Ghost::Ghost(int x, int y) : x(x), y(y)
+{
+}
 
-int Ghost::getX() const { return x; }
-int Ghost::getY() const { return y; }
+int Ghost::getX() const
+{
+    return x;
+}
+
+int Ghost::getY() const
+{
+    return y;
+}
 
 void Ghost::update(const Map &map)
 {
-    static std::mt19937 rng(std::random_device{}());
-    std::uniform_int_distribution<int> dist(0, 3);
+    static std::mt19937 rng(std::random_device{}()); // NOSONAR
+    std::uniform_int_distribution dist(0, 3);
 
-    const int directions[4][2] = {
-        {0, -1},
-        {0, 1},
-        {-1, 0},
-        {1, 0}};
+    constexpr std::array directions{std::array{0, -1}, std::array{0, 1}, std::array{-1, 0},
+                                    std::array{1, 0}};
 
     const int direction = dist(rng);
 
@@ -29,8 +36,8 @@ void Ghost::update(const Map &map)
     }
 }
 
-void Ghost::reset(int x, int y)
+void Ghost::reset(int newX, int newY)
 {
-    this->x = x;
-    this->y = y;
+    this->x = newX;
+    this->y = newY;
 }
