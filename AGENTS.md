@@ -16,13 +16,13 @@ pacman/
 │   └── settings.json # 
 ├── build/            # arquivos gerados
 ├── include/          # Headers
-│   ├── Game.hpp      # Coordena o ciclo de vida, o estado e as regras do jogo
+│   ├── Jogo.hpp      # Coordena o ciclo de vida, o estado e as regras do jogo
 │   ├── Mapa.hpp      # Gerencia o labirinto e as pastilhas
 │   ├── Posicao.hpp   # Representa as coordenadas de uma posição no labirinto
 │   ├── Jogador.hpp   # Gerencia a posição e a movimentação do jogador
 │   └── Fantasma.hpp  # Gerencia a posição, a movimentação e o comportamento do fantasma
 ├── src/              # Pasta de implementação dos headers
-│   ├── Game.cpp
+│   ├── Jogo.cpp
 │   ├── Mapa.cpp
 │   ├── Jogador.cpp
 │   ├── Posicao.cpp
@@ -32,7 +32,7 @@ pacman/
 ├── .gitignore        # Modificar somente se o usuário permitir! Leitura/escrita dos diretorios/arquivos que estão no gitignore somente com autorização do usuário.
 ├── AGENTS.md         # Diretrizes para Agentes de IA. Modifique sempre que houver mudança na estrutura de pastas ou da regra de negócio.
 ├── CMakeLists.txt    # Configurações de build do CMake
-└── main.cpp          # Game loop
+└── main.cpp          # Ciclo principal do jogo
 ```
 
 ---

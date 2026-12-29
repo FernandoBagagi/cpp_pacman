@@ -1,9 +1,9 @@
-#include "Game.hpp"
+#include "Jogo.hpp"
 
 int main()
 {
-    Game game;
-    game.run();
+    Jogo jogo;
+    jogo.run();
 
     return 0;
 }
