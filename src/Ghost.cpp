@@ -2,18 +2,18 @@
 #include <array>
 #include <random>
 
-Ghost::Ghost(int x, int y) : x(x), y(y)
+Ghost::Ghost(Position position) : position(position)
 {
 }
 
 int Ghost::getX() const
 {
-    return x;
+    return this->position.x;
 }
 
 int Ghost::getY() const
 {
-    return y;
+    return this->position.y;
 }
 
 void Ghost::update(const Map &map)
@@ -26,18 +26,12 @@ void Ghost::update(const Map &map)
 
     const int direction = dist(rng);
 
-    const int nx = x + directions[direction][0];
-    const int ny = y + directions[direction][1];
+    const int nx = this->position.x + directions[direction][0];
+    const int ny = this->position.y + directions[direction][1];
 
     if (map.isWalkable(nx, ny))
     {
-        x = nx;
-        y = ny;
+        this->position.x = nx;
+        this->position.y = ny;
     }
-}
-
-void Ghost::reset(int newX, int newY)
-{
-    this->x = newX;
-    this->y = newY;
 }

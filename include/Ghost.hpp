@@ -1,19 +1,17 @@
 #pragma once
 #include "Map.hpp"
+#include "Position.hpp"
 
 class Ghost
 {
   private:
-    int x;
-    int y;
+    Position position;
 
   public:
-    Ghost(int, int);
+    explicit Ghost(Position = Position{19, 5});
 
     int getX() const;
     int getY() const;
 
     void update(const Map &);
-
-    void reset(int, int);
 };

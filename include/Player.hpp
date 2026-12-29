@@ -1,18 +1,18 @@
 #pragma once
+#include "Position.hpp"
 
 class Player
 {
   private:
-    int x;
-    int y;
+    Position position;
 
   public:
-    Player(int, int);
+    explicit Player(Position = Position{1, 1});
 
     int getX() const;
     int getY() const;
 
     void move(int, int);
 
-    void reset(int, int);
+    void reset(Position = Position{1, 1});
 };

@@ -9,8 +9,8 @@ class Game
 {
   private:
     Map map;
-    Player player{1, 1};
-    Ghost ghost{19, 5};
+    Player player;
+    Ghost ghost;
 
     bool running = true;
     bool won = false;

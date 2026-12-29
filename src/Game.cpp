@@ -67,7 +67,7 @@ void Game::update()
     {
         lives--;
 
-        player.reset(1, 1);
+        player.reset();
 
         if (lives == 0)
         {

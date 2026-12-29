@@ -1,27 +1,26 @@
 #include "Player.hpp"
 
-Player::Player(int x, int y) : x(x), y(y)
+Player::Player(Position position) : position(position)
 {
 }
 
 int Player::getX() const
 {
-    return x;
+    return this->position.x;
 }
 
 int Player::getY() const
 {
-    return y;
+    return this->position.y;
 }
 
 void Player::move(int dx, int dy)
 {
-    x += dx;
-    y += dy;
+    this->position.x += dx;
+    this->position.y += dy;
 }
 
-void Player::reset(int newX, int newY)
+void Player::reset(Position newPosition)
 {
-    this->x = newX;
-    this->y = newY;
+    this->position = newPosition;
 }

@@ -1,0 +1,13 @@
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  performance-*,
+  modernize-use-nullptr,
+  modernize-use-override,
+  readability-braces-around-statements
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*/cpp_pacman/include/.*'
+SystemHeaders: false
+FormatStyle: file
