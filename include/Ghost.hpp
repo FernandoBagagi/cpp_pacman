@@ -1,14 +1,14 @@
 #pragma once
 #include "Map.hpp"
-#include "Position.hpp"
+#include "Posicao.hpp"
 
 class Ghost
 {
   private:
-    Position position;
+    Posicao position;
 
   public:
-    explicit Ghost(Position = Position{19, 5});
+    explicit Ghost(Posicao = Posicao{19, 5});
 
     int getX() const;
     int getY() const;

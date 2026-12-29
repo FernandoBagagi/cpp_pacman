@@ -2,7 +2,7 @@
 #include <array>
 #include <random>
 
-Ghost::Ghost(Position position) : position(position)
+Ghost::Ghost(Posicao position) : position(position)
 {
 }
 

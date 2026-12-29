@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Posicao.hpp"
 #include <string>
 #include <vector>
 
@@ -17,5 +18,5 @@ class Map
 
     bool hasPellets() const;
 
-    bool consumePellet(int, int);
+    bool consumePellet(Posicao);
 };

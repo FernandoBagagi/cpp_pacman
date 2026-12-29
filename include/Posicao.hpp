@@ -1,6 +1,6 @@
 #pragma once
 
-struct Position
+struct Posicao
 {
     int x;
     int y;

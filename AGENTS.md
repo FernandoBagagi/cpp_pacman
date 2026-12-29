@@ -18,12 +18,13 @@ pacman/
 ├── include/          # Headers
 │   ├── Game.hpp      # Coordena o ciclo de vida, o estado e as regras do jogo
 │   ├── Map.hpp       # Gerencia o labirinto e as pastilhas
-│   ├── Player.hpp    # Gerencia a posição e a movimentação do jogador
+│   ├── Posicao.hpp   # Representa as coordenadas de uma posição no labirinto
+│   ├── Jogador.hpp   # Gerencia a posição e a movimentação do jogador
 │   └── Ghost.hpp     # Gerencia a posição, a movimentação e o comportamento do fantasma
 ├── src/              # Pasta de implementação dos headers
 │   ├── Game.cpp
 │   ├── Map.cpp
-│   ├── Player.cpp
+│   ├── Jogador.cpp
 │   └── Ghost.cpp
 ├── .clang-format     # Regras de formatação
 ├── .clang-tidy       # Regras de lint
@@ -68,6 +69,7 @@ pacman/
 
 ### Idioma e Nomenclatura do Código (pt-BR)
 - **Convenção de Idioma:** Exceto os nomes de funções/classes nativos, que devem ser mantidos para compatibilidade, os demais nomes devem ser em **Português do Brasil (pt-BR)**.
+- **Convenções preservadas:** Manter prefixos convencionais como `get` e nomes convencionais como `reset`; traduzir o nome do atributo quando aplicável, como em `getPosicao`.
 - **Formatação de Nomes:**
   - Use **snake_case** para nomes relacionados a paradigmas que não seja orientação a objetos.
   - Use **PascalCase** e **CamelCase** para nomes relacionados à orientação a objetos.

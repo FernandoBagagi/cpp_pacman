@@ -13,7 +13,7 @@ void Game::init()
     startTime = Clock::now();
     lastGhostUpdate = startTime;
 
-    map.consumePellet(player.getX(), player.getY());
+    map.consumePellet(jogador.getPosicao());
 }
 
 void Game::processInput()
@@ -43,11 +43,11 @@ void Game::processInput()
         break;
     }
 
-    if (running && (dx != 0 || dy != 0) && map.isWalkable(player.getX() + dx, player.getY() + dy))
+    if (running && (dx != 0 || dy != 0) && map.isWalkable(jogador.getX() + dx, jogador.getY() + dy))
     {
-        player.move(dx, dy);
+        jogador.mover(dx, dy);
 
-        if (map.consumePellet(player.getX(), player.getY()))
+        if (map.consumePellet(jogador.getPosicao()))
         {
             score++;
         }
@@ -63,11 +63,11 @@ void Game::update()
         lastGhostUpdate = currentTime;
     }
 
-    if (player.getX() == ghost.getX() && player.getY() == ghost.getY())
+    if (jogador.getX() == ghost.getX() && jogador.getY() == ghost.getY())
     {
         lives--;
 
-        player.reset();
+        jogador.reset();
 
         if (lives == 0)
         {
@@ -100,7 +100,7 @@ void Game::render() const
     mvprintw(gridSize + 2, 0, "Time: %06.3f s", elapsed);
     mvprintw(gridSize + 3, 0, "Lives: %d", lives);
 
-    mvaddch(player.getY(), player.getX(), 'P');
+    mvaddch(jogador.getY(), jogador.getX(), 'P');
     mvaddch(ghost.getY(), ghost.getX(), 'G');
 
     refresh();

@@ -36,16 +36,16 @@ bool Map::hasPellets() const
     );
 }
 
-bool Map::consumePellet(int x, int y)
+bool Map::consumePellet(Posicao posicao)
 {
-    if (!isWalkable(x, y))
+    if (!isWalkable(posicao.x, posicao.y))
     {
         return false;
     }
 
-    if (grid[y][x] == '.')
+    if (grid[posicao.y][posicao.x] == '.')
     {
-        grid[y][x] = ' ';
+        grid[posicao.y][posicao.x] = ' ';
         return true;
     }
 

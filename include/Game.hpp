@@ -2,14 +2,14 @@
 
 #include "Ghost.hpp"
 #include "Map.hpp"
-#include "Player.hpp"
+#include "Jogador.hpp"
 #include <chrono>
 
 class Game
 {
   private:
     Map map;
-    Player player;
+    Jogador jogador;
     Ghost ghost;
 
     bool running = true;
